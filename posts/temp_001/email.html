@@ -238,6 +238,32 @@ div.post-date-tag {
   .gl-nav { display: none; }
 }
 
+span.writing-format {
+    color: grey;
+    font-size: large;
+    margin-left: 1rem;
+}
+.car-title { position: relative; }
+
+
+.car-title__car {
+  display: block;
+  width: 200px;          /* native size; go smaller, not larger, to stay sharp */
+  max-width: 60vw;       /* keeps it reasonable on phones */
+  height: auto;
+  will-change: transform;
+  transform: translateX(100vw);
+}
+/* stops the off-screen car from creating a horizontal scrollbar */
+html, body { overflow-x: clip; }
+
+/* gallery caption to show on mobile where there is no hover */
+@media (pointer: coarse){
+.gallery.style2 article.is-centered .caption {
+  opacity: 1 !important;
+}
+}
+
 .top-margin {
 margin-top: 100px;
 }
@@ -523,6 +549,34 @@ input[type="submit"] {
 
 #gallery-post > div.gallery.style2.small.lightbox.onscroll-fade-in > div.inner > article {
     width: auto;
+}
+
+.fader {
+  position: relative;
+  aspect-ratio: 16 / 21;
+  max-width: 900px;
+  margin-bottom: 2rem;
+}
+
+.fader figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: fade 12s infinite;
+}
+
+.fader figure:nth-child(2) img { animation-delay: 4s; }
+.fader figure:nth-child(3) img { animation-delay: 8s; }
+
+@keyframes fade {
+  0%        { opacity: 0; }
+  8%        { opacity: 1; }   /* fade in */
+  33%       { opacity: 1; }   /* hold */
+  41%       { opacity: 0; }   /* fade out */
+  100%      { opacity: 0; }
 }
 
 </style>
